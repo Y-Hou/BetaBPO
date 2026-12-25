@@ -1,0 +1,3 @@
+[submodule "Megatron-Bridge-dev_rl"]
+	path = Megatron-Bridge-dev_rl
+	url = https://github.com/fzyzcjy/Megatron-Bridge.git

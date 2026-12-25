@@ -1,0 +1,26 @@
+# Python and local dependencies
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.sif
+/.deps/
+/Megatron-LM/
+
+# Data, model checkpoints and experiment outputs
+/data/
+/models/
+/runs/
+/logs/
+/artifacts/
+/wandb/
+/eval_results*/
+slurm-*.out
+
+# Local working notes
+/AGENTS.md
+/CLAUDE.md
+/DESIGN.md
+/docs/
+/eval_analysis/

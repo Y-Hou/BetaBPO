@@ -1,0 +1,8 @@
+# Reasoning dependencies on top of the Slime training environment.
+httpx
+latex2sympy2==1.9.1
+networkx
+numpy
+pyarrow
+regex
+sympy

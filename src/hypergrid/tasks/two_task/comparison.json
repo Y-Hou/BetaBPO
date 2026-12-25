@@ -1,0 +1,16 @@
+{
+  "description": "Two distinct reward functions share one policy. Prompt 3 selects grid A and prompt 5 selects grid B. Each RL update draws an equal group from each prompt for the MaxRL comparison.",
+  "task": "two_task",
+  "model": {"width": 128, "layers": 2, "heads": 4, "feedforward": 256, "max_length": 64,
+            "input_vocab_size": 6, "output_vocab_size": 3, "pad_token_id": 4},
+  "seeds": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+  "sft": {"updates": 115, "interval": 5, "learning_rate": 0.0001, "batch_size": 256},
+  "rl": {"updates": 1000, "interval": 10, "learning_rate": 3e-05, "group_size": 1024},
+  "methods": [
+    {"name": "grpo"},
+    {"name": "maxrl"},
+    {"name": "rep-exp", "bonus": 0.01, "ridge": 1.0, "sparse_dim": 32, "projection_seed": 0},
+    {"name": "iac-grpo", "alpha": 1.0},
+    {"name": "beta-bpo", "beta": 1.75, "ridge": 30.0}
+  ]
+}

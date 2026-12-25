@@ -1,0 +1,10 @@
+[
+  {"peak": 0, "endpoint": [2, 2], "actions": [0, 1, 0, 1, 2]},
+  {"peak": 1, "endpoint": [2, 5], "actions": [1, 1, 0, 1, 1, 0, 1, 2]},
+  {"peak": 1, "endpoint": [2, 5], "actions": [0, 1, 1, 0, 1, 1, 1, 2]},
+  {"peak": 2, "endpoint": [5, 2], "actions": [0, 0, 1, 1, 0, 0, 0, 2]},
+  {"peak": 2, "endpoint": [5, 2], "actions": [0, 1, 1, 0, 0, 0, 0, 2]},
+  {"peak": 3, "endpoint": [5, 5], "actions": [1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 2]},
+  {"peak": 3, "endpoint": [5, 5], "actions": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2]},
+  {"peak": 3, "endpoint": [5, 5], "actions": [0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 2]}
+]

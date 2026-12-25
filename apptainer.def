@@ -1,0 +1,13 @@
+Bootstrap: docker
+From: slimerl/slime:v0.2.4
+
+%files
+    requirements.txt /opt/reasoning-requirements.txt
+
+%post
+    python3 -m pip install --no-cache-dir -r /opt/reasoning-requirements.txt
+    # Make the patched Megatron checkout accessible to unprivileged Apptainer users.
+    mv /root/Megatron-LM /opt/Megatron-LM
+
+%environment
+    export MEGATRON_DIR=/opt/Megatron-LM

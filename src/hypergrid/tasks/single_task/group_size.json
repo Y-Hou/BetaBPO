@@ -1,0 +1,23 @@
+{
+  "description": "Single-task βBPO group-size sweep from 8 to 4096. For G below 1024 the learning rate is 3e-5 * sqrt(G / 1024) and the run draws the same 1,024,000 trajectories as G = 1024. Larger groups keep 3e-5 and 1,000 updates.",
+  "task": "single_task",
+  "model": {"width": 128, "layers": 2, "heads": 4, "feedforward": 256, "max_length": 64,
+            "input_vocab_size": 5, "output_vocab_size": 3, "pad_token_id": 4},
+  "seeds": [11, 12, 13, 31, 32, 33, 41, 42, 43, 44],
+  "sft": {"updates": 75, "interval": 1, "learning_rate": 0.0001, "batch_size": 128},
+  "rl": [
+    {"group_size": 8, "updates": 128000, "interval": 400, "learning_rate": 2.6516504294495534e-06},
+    {"group_size": 16, "updates": 64000, "interval": 200, "learning_rate": 3.75e-06},
+    {"group_size": 32, "updates": 32000, "interval": 100, "learning_rate": 5.303300858899107e-06},
+    {"group_size": 64, "updates": 16000, "interval": 50, "learning_rate": 7.5e-06},
+    {"group_size": 128, "updates": 8000, "interval": 25, "learning_rate": 1.0606601717798214e-05},
+    {"group_size": 256, "updates": 4000, "interval": 20, "learning_rate": 1.5e-05},
+    {"group_size": 512, "updates": 2000, "interval": 10, "learning_rate": 2.1213203435596428e-05},
+    {"group_size": 1024, "updates": 1000, "interval": 10, "learning_rate": 3e-05},
+    {"group_size": 2048, "updates": 1000, "interval": 10, "learning_rate": 3e-05},
+    {"group_size": 4096, "updates": 1000, "interval": 10, "learning_rate": 3e-05}
+  ],
+  "methods": [
+    {"name": "beta-bpo", "beta": 1.0, "ridge": 0.24}
+  ]
+}

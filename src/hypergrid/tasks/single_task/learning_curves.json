@@ -1,0 +1,14 @@
+{
+  "description": "Single-task learning curves for GRPO, IPS-GRPO and βBPO from the same SFT actor. Evaluate every update for seed 33 (Figures 2–3).",
+  "task": "single_task",
+  "model": {"width": 128, "layers": 2, "heads": 4, "feedforward": 256, "max_length": 64,
+            "input_vocab_size": 5, "output_vocab_size": 3, "pad_token_id": 4},
+  "seeds": [33],
+  "sft": {"updates": 75, "interval": 1, "learning_rate": 0.0001, "batch_size": 128},
+  "rl": {"updates": 1000, "interval": 1, "learning_rate": 3e-05, "group_size": 1024},
+  "methods": [
+    {"name": "grpo"},
+    {"name": "ips-grpo"},
+    {"name": "beta-bpo", "beta": 1.0, "ridge": 0.24}
+  ]
+}
